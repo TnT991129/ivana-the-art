@@ -4,50 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop — Ivana The Art</title>
-<meta name="description" content="Builder gel, acrylic powder, MMA-free monomer, rubber base and 100% Kolinsky brushes. Professional nail supply for artists who build, sculpt and design.">
+<meta name="description" content="Builder gel, acrylic powder, MMA-free monomer, rubber base and 100% Kolinsky brushes for professional nail artists.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#151311">
+<meta name="theme-color" content="#f3dcdf">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="strip">
-  <div class="wrap">
-    <span class="mono hide-sm">Professional nail supply</span>
-    <span class="mono hide-sm">New: Aurora &amp; Pastel builder gel collections — <a href="shop.html#builder">Shop now</a></span><span class="mono show-sm"><a href="shop.html#builder">New: Aurora &amp; Pastel collections</a></span>
-    <span class="mono hide-sm"><a href="https://ivanatheart.com/affiliate-area/">Affiliate program</a></span>
-  </div>
-</div>
+<p class="note">New: Aurora and Pastel builder gel collections. <a href="shop.html#builder">Shop builder gel</a></p>
 
 <header class="hdr">
   <div class="wrap">
+    <button class="menu-btn" data-menu aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="brand" href="index.html" aria-label="Ivana The Art, home"><span class="w">Ivana</span><span class="s">the art</span></a>
     <nav class="nav" aria-label="Main">
       <a href="shop.html" aria-current="page">Shop all</a>
-      <a href="shop.html#builder">Builder Gel</a>
+      <a href="shop.html#builder">Builder gel</a>
       <a href="shop.html#acrylic">Acrylic</a>
-      <a href="shop.html#rubber">Rubber Base</a>
+      <a href="shop.html#rubber">Rubber base</a>
       <a href="shop.html#brushes">Brushes</a>
     </nav>
-    <button class="menu-btn mono" data-menu>Menu</button>
-    <a class="brand" href="index.html" aria-label="Ivana The Art — home"><span class="w">Ivana</span><span class="s">THE ART</span></a>
     <div class="tools">
       <a class="hide-sm" href="#search">Search</a>
       <a class="hide-sm" href="https://ivanatheart.com/my-account-2/">Account</a>
-      <button class="cart-btn" data-open-cart>Bag <span class="count">0</span></button>
+      <button class="bag-btn" data-open-cart>Bag <span class="count" aria-label="items in bag">0</span></button>
     </div>
   </div>
 </header>
 
-<div class="drawer-nav" aria-hidden="true">
-  <div class="top"><span class="brand"><span class="w">Ivana</span><span class="s">THE ART</span></span><button class="mono" data-menu>Close</button></div>
-  <a class="big" href="shop.html">Shop all <span class="mono">537</span></a>
-  <a class="big" href="shop.html#builder">Builder Gel</a>
+<div class="drawer-nav" id="menu" aria-hidden="true">
+  <div class="top"><span class="brand"><span class="w">Ivana</span><span class="s">the art</span></span><button data-menu>Close</button></div>
+  <a class="big" href="shop.html">Shop all <span>537 products</span></a>
+  <a class="big" href="shop.html#builder">Builder gel</a>
   <a class="big" href="shop.html#acrylic">Acrylic</a>
-  <a class="big" href="shop.html#rubber">Rubber Base</a>
+  <a class="big" href="shop.html#rubber">Rubber base</a>
   <a class="big" href="shop.html#brushes">Brushes</a>
   <a class="big" href="https://ivanatheart.com/my-account-2/">Account</a>
 </div>
@@ -55,26 +49,29 @@
 <main>
   <section class="shop-hero">
     <div class="wrap row">
-      <h1>The <em>catalog</em></h1>
-      <div class="tot mono"><div id="h-label">All products</div><div><span id="h-count">537</span> items</div></div>
+      <h1 class="display">Shop the catalog</h1>
+      <p class="tot"><span id="h-label">All products</span>: <b id="h-count">537</b> items</p>
     </div>
   </section>
   <div class="filters">
     <div class="wrap">
-      <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
       <div class="f-right">
-        <label class="search" id="search"><span class="mono">Find</span><input id="q" type="search" placeholder="Shade, #number, product" aria-label="Search products"></label>
-        <select class="sort" id="sort" aria-label="Sort">
-          <option value="new">Newest</option>
-          <option value="low">Price: low to high</option>
-          <option value="high">Price: high to low</option>
-          <option value="az">A–Z</option>
-        </select>
+        <label class="search" id="search"><span class="sr">Search products</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="q" type="search" placeholder="Name or shade #" autocomplete="off"></label>
+        <label><span class="sr">Sort products</span>
+        <select class="sort" id="sort">
+          <option value="new">Newest first</option>
+          <option value="low">Price, low to high</option>
+          <option value="high">Price, high to low</option>
+          <option value="az">Name, A to Z</option>
+        </select></label>
       </div>
     </div>
   </div>
   <div class="wrap">
-    <div class="grid-p" id="grid"></div>
+    <div class="grid-p" id="grid" aria-live="polite"></div>
     <div class="more" id="more"></div>
   </div>
 </main>
@@ -82,29 +79,29 @@
 <footer class="ftr">
   <div class="wrap">
     <div class="grid">
-      <p class="big">Every set starts <em>somewhere.</em></p>
-      <div class="col">
-        <h4 class="mono">Shop</h4>
+      <p class="big display">Every set starts here.</p>
+      <div>
+        <h4>Shop</h4>
         <ul>
-          <li><a href="shop.html#builder">Builder Gel</a></li>
+          <li><a href="shop.html#builder">Builder gel</a></li>
           <li><a href="shop.html#acrylic">Acrylic</a></li>
-          <li><a href="shop.html#rubber">Rubber Base</a></li>
-          <li><a href="shop.html#gel">Gel &amp; Prep</a></li>
+          <li><a href="shop.html#rubber">Rubber base</a></li>
+          <li><a href="shop.html#gel">Gel &amp; prep</a></li>
           <li><a href="shop.html#brushes">Brushes</a></li>
           <li><a href="shop.html">Shop all</a></li>
         </ul>
       </div>
-      <div class="col">
-        <h4 class="mono">Help</h4>
+      <div>
+        <h4>Help</h4>
         <ul>
           <li><a href="https://ivanatheart.com/payment-methods/">Payment methods</a></li>
-          <li><a href="https://ivanatheart.com/refunds-returns-policy/">Refunds &amp; returns</a></li>
-          <li><a href="https://ivanatheart.com/terms-and-conditions/">Terms &amp; conditions</a></li>
+          <li><a href="https://ivanatheart.com/refunds-returns-policy/">Refunds and returns</a></li>
+          <li><a href="https://ivanatheart.com/terms-and-conditions/">Terms and conditions</a></li>
           <li><a href="https://ivanatheart.com/privacy-policy-2/">Privacy policy</a></li>
         </ul>
       </div>
-      <div class="col">
-        <h4 class="mono">Company</h4>
+      <div>
+        <h4>Company</h4>
         <ul>
           <li><a href="https://ivanatheart.com/about-us/">About</a></li>
           <li><a href="https://ivanatheart.com/affiliate-area/">Affiliate area</a></li>
@@ -113,8 +110,7 @@
         </ul>
       </div>
     </div>
-    <div class="mark" aria-hidden="true">Ivana the art</div>
-    <div class="base mono"><span>© <span id="yr">2026</span> Ivana The Art</span><span>Professional nail supply</span></div>
+    <div class="base"><span>© <span id="yr">2026</span> Ivana The Art</span><span>Professional nail supply</span></div>
   </div>
 </footer>
 
@@ -122,17 +118,17 @@
 <script src="js/app.js"></script>
 <script>
 (function () {
-  const { C, CATS, card, reveal } = ITA;
+  const { C, CATS, card, esc } = ITA;
   const fromHash = () => { const h = location.hash.slice(1); return CATS.some(c => c.k === h) ? h : 'all'; };
   let cat = fromHash(), q = '', sort = 'new', shown = 0;
   const PAGE = 24;
   const grid = document.getElementById('grid'), more = document.getElementById('more');
   const chips = document.getElementById('chips'), qi = document.getElementById('q'), so = document.getElementById('sort');
-  qi.value = q;
 
   const all = [{ k: 'all', short: 'All', count: C.length }, ...CATS];
-  chips.innerHTML = all.map(c => `<button class="chip" data-c="${c.k}" aria-pressed="${c.k === cat}">${c.short}<span class="mono">${c.count}</span></button>`).join('');
-  chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); run(); });
+  chips.innerHTML = all.map(c => `<button class="chip" data-c="${c.k}" aria-pressed="${c.k === cat}">${esc(c.short)} <span class="n">${c.count}</span></button>`).join('');
+  const syncChips = () => chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; syncChips(); run(); });
   let tmr; qi.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { q = qi.value.trim(); run(); }, 160); });
   so.addEventListener('change', () => { sort = so.value; run(); });
 
@@ -148,34 +144,30 @@
   }
   function page() {
     const frag = document.createDocumentFragment();
-    list.slice(shown, shown + PAGE).forEach((p, i) => {
-      const feat = shown + i === 0 && !q && sort === 'new';
-      const el = card(p, { feat });
-      el.classList.add('rv');
-      frag.appendChild(el);
-    });
+    list.slice(shown, shown + PAGE).forEach((p, i) => frag.appendChild(card(p, { feat: shown + i === 0 && !q && sort === 'new' })));
     grid.appendChild(frag);
     shown = Math.min(shown + PAGE, list.length);
-    reveal(grid);
-    more.innerHTML = list.length
-      ? `<span class="mono">Showing ${shown} of ${list.length}</span><div class="prog"><i style="width:${shown / list.length * 100}%"></i></div>` + (shown < list.length ? '<button class="cta ghost" id="lm">Load more</button>' : '')
-      : '';
+    more.innerHTML = `<span class="meta">Showing ${shown} of ${list.length}</span><div class="prog" aria-hidden="true"><i style="transform:scaleX(${shown / list.length})"></i></div>` +
+      (shown < list.length ? '<button class="btn quiet" id="lm">Load more products</button>' : '');
     document.getElementById('lm')?.addEventListener('click', page);
   }
   function run() {
     filter(); shown = 0; grid.innerHTML = '';
     const c = CATS.find(x => x.k === cat);
-    document.getElementById('h-label').textContent = c ? c.short : 'All products';
+    document.getElementById('h-label').textContent = c ? c.t : 'All products';
     document.getElementById('h-count').textContent = list.length;
-    if (!list.length) { grid.innerHTML = `<div class="noresults" style="grid-column:1/-1"><b>No match for “${ITA.esc(q)}”.</b><p class="mono">Try a shade number like #05 or a name like Ferrari.</p></div>`; more.innerHTML = ''; }
-    else page();
+    if (!list.length) {
+      grid.innerHTML = `<div class="noresults"><b>No products match “${esc(q)}”</b><p>Try a shade number like 05 or a name like Ferrari.</p><button class="btn quiet" id="clr">Clear search</button></div>`;
+      document.getElementById('clr').addEventListener('click', () => { qi.value = ''; q = ''; run(); qi.focus(); });
+      more.innerHTML = '';
+    } else page();
     try { history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); } catch (e) {}
   }
-  // infinite-ish: load next page when the progress bar comes into view
   new IntersectionObserver(es => { if (es[0].isIntersecting && shown && shown < list.length && shown < 96) page(); }, { rootMargin: '400px' }).observe(more);
-  addEventListener('hashchange', () => { const c = fromHash(); if (c !== cat) { cat = c; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat)); run(); } });
+  addEventListener('hashchange', () => { if (location.hash === '#search') { qi.focus(); return; } const c = fromHash(); if (c !== cat) { cat = c; syncChips(); run(); } });
   if (location.hash === '#search') setTimeout(() => qi.focus(), 50);
   run();
+  document.getElementById('yr').textContent = new Date().getFullYear();
 })();
 </script>
 </body>
