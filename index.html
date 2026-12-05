@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <p class="note">New: Aurora and Pastel builder gel collections. <a href="shop.html#builder">Shop builder gel</a></p>
 
@@ -30,23 +31,26 @@
     </nav>
     <div class="tools">
       <a class="hide-sm" href="shop.html#search">Search</a>
+      <a class="search-btn" href="shop.html#search" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
       <a class="hide-sm" href="https://ivanatheart.com/my-account-2/">Account</a>
       <button class="bag-btn" data-open-cart>Bag <span class="count" aria-label="items in bag">0</span></button>
     </div>
   </div>
 </header>
 
-<div class="drawer-nav" id="menu" aria-hidden="true">
+<div class="drawer-nav" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="top"><span class="brand"><span class="w">Ivana</span><span class="s">the art</span></span><button data-menu>Close</button></div>
+  <form class="search d-search" action="shop.html" method="get" role="search">
+    <label for="mq" class="sr">Search products</label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="mq" name="q" type="search" placeholder="Name or shade #" autocomplete="off">
+  </form>
   <a class="big" href="shop.html">Shop all <span>537 products</span></a>
-  <a class="big" href="shop.html#builder">Builder gel</a>
-  <a class="big" href="shop.html#acrylic">Acrylic</a>
-  <a class="big" href="shop.html#rubber">Rubber base</a>
-  <a class="big" href="shop.html#brushes">Brushes</a>
-  <a class="big" href="https://ivanatheart.com/my-account-2/">Account</a>
+  <nav class="d-cats" data-drawer-cats aria-label="Categories"></nav>
+  <a class="d-acc" href="https://ivanatheart.com/my-account-2/">Account</a>
 </div>
 
-<main>
+<main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-copy">
@@ -61,8 +65,10 @@
       </div>
       <div class="hero-fan">
         <h2 class="sr">Pick a shade</h2>
+        <p class="fan-hint" id="fan-hint" aria-hidden="true">Tap a shade to choose it</p>
         <div class="fan closed" id="fan" role="radiogroup" aria-label="Shades"></div>
-        <div class="fan-cap" id="fan-cap" aria-live="polite"></div>
+        <span class="sr" id="fan-live" aria-live="polite"></span>
+        <div class="fan-cap" id="fan-cap"></div>
       </div>
     </div>
   </section>
@@ -92,14 +98,11 @@
 
   <section class="statement" aria-labelledby="why-title">
     <div class="wrap">
-      <h2 class="display" id="why-title">Made for the people behind the table.</h2>
-      <p class="lead">Every jar, brush and base in the catalog is chosen for how it works on a full set: smooth application, long wear and a clean finish.</p>
-      <div class="facts">
-        <div class="fact"><div class="v" id="f-total">537</div><div class="l">products, from prep to finish</div></div>
-        <div class="fact"><div class="v" id="f-builder">115</div><div class="l">builder gel and PolyGel shades</div></div>
-        <div class="fact"><div class="v">100%</div><div class="l">Kolinsky hair in every sculpting brush</div></div>
-        <div class="fact"><div class="v">0</div><div class="l">MMA in our liquid monomer</div></div>
+      <div class="st-head">
+        <h2 class="display" id="why-title">Everything for the full set, from prep to the last crystal.</h2>
+        <p class="lead">One supplier for every step at the table. Pick the step you’re restocking.</p>
       </div>
+      <ul class="steps" id="steps"></ul>
     </div>
   </section>
 
@@ -145,15 +148,15 @@
   <section class="sec" aria-labelledby="look-title">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="display" id="look-title">Sets made with Ivana</h2>
-        <p class="aside">Built with our acrylic, rubber base and builder gel.</p>
+        <h2 class="display" id="look-title">Shades in use</h2>
+        <p class="aside">Tap a photo to see the product in it.</p>
       </div>
       <div class="look">
-        <figure class="a"><img loading="lazy" src="img/x/0cdb24f2-7fd6-4791-a71b-7a2544862df5-102.webp" alt="Sculpted Blue Moon acrylic set with crystals"><figcaption>Acrylic Blue Moon</figcaption></figure>
-        <figure class="b"><img loading="lazy" src="img/x/img-3163-1024x1024.webp" alt="Red rubber base shades on stiletto tips"><figcaption>Red rubber base</figcaption></figure>
-        <figure class="c"><img loading="lazy" src="img/x/ab6480f2-1719-43f1-8606-458ae4100b48-600.webp" alt="Aurora builder gel collection jars"><figcaption>Aurora builder gel</figcaption></figure>
-        <figure class="d"><img loading="lazy" src="img/x/img-6772-1-600x600.webp" alt="Empire glitter collection"><figcaption>Empire glitter</figcaption></figure>
-        <figure class="e"><img loading="lazy" src="img/x/img-2882-1024x1024.webp" alt="Pastel rubber base shades on tips"><figcaption>Pastel rubber base</figcaption></figure>
+        <button class="a" data-quick="467"><img loading="lazy" src="img/x/0cdb24f2-7fd6-4791-a71b-7a2544862df5-102.webp" alt="Sculpted set in Acrylic Blue Moon with crystals"><span class="cap">Acrylic Blue Moon</span></button>
+        <a class="b" href="shop.html#rubber"><img loading="lazy" src="img/x/img-3163-1024x1024.webp" alt="Red rubber base shades on stiletto tips"><span class="cap">Red rubber base shades</span></a>
+        <button class="c" data-quick="6745"><img loading="lazy" src="img/x/ab6480f2-1719-43f1-8606-458ae4100b48-600.webp" alt="Aurora builder gel collection jars"><span class="cap">Aurora builder gel collection</span></button>
+        <button class="d" data-quick="1229"><img loading="lazy" src="img/x/img-6772-1-600x600.webp" alt="Empire glitter collection"><span class="cap">Empire glitter collection</span></button>
+        <button class="e" data-quick="5581"><img loading="lazy" src="img/x/img-2882-1024x1024.webp" alt="Pastel rubber base shades on tips"><span class="cap">Pastel rubber base collection</span></button>
       </div>
     </div>
   </section>
@@ -176,7 +179,7 @@
     <div class="grid">
       <p class="big display">Every set starts here.</p>
       <div>
-        <h4>Shop</h4>
+        <h2 class="fh">Shop</h2>
         <ul>
           <li><a href="shop.html#builder">Builder gel</a></li>
           <li><a href="shop.html#acrylic">Acrylic</a></li>
@@ -187,7 +190,7 @@
         </ul>
       </div>
       <div>
-        <h4>Help</h4>
+        <h2 class="fh">Help</h2>
         <ul>
           <li><a href="https://ivanatheart.com/payment-methods/">Payment methods</a></li>
           <li><a href="https://ivanatheart.com/refunds-returns-policy/">Refunds and returns</a></li>
@@ -196,7 +199,7 @@
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2 class="fh">Company</h2>
         <ul>
           <li><a href="https://ivanatheart.com/about-us/">About</a></li>
           <li><a href="https://ivanatheart.com/affiliate-area/">Affiliate area</a></li>
@@ -222,11 +225,13 @@
     [4521, '#bf8e7f'], [2535, '#b0121b'], [2772, '#6a0618']
   ].filter(([id]) => byId.has(id));
   const fan = document.getElementById('fan'), cap = document.getElementById('fan-cap');
+  const hint = document.getElementById('fan-hint'), live = document.getElementById('fan-live');
   const span = Math.min(132, SH.length * 11), step = span / (SH.length - 1);
+  const ang = SH.map((_, i) => -span / 2 + i * step);
   const lum = h => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) / 255; };
   fan.innerHTML = SH.map(([id, col], i) => {
-    const p = byId.get(id), a = -span / 2 + i * step;
-    return `<button class="tip" role="radio" aria-checked="false" aria-pressed="false" tabindex="-1" data-i="${i}" aria-label="${esc(p.n)}" style="--a:${a.toFixed(1)}deg;transition-delay:${i * 30}ms">
+    const p = byId.get(id);
+    return `<button class="tip" role="radio" aria-checked="false" tabindex="-1" data-i="${i}" aria-label="${esc(p.n)}" style="--a:${ang[i].toFixed(1)}deg;transition-delay:${i * 30}ms">
       <svg viewBox="0 0 40 230" aria-hidden="true">
         <rect x="17.5" y="124" width="5" height="106" rx="2" fill="rgba(42,13,26,.28)"/>
         <path d="M20 2 C29 24 36 62 36 100 C36 120 30 134 20 134 C10 134 4 120 4 100 C4 62 11 24 20 2Z" fill="${col}" stroke="rgba(42,13,26,.14)" stroke-width="1"/>
@@ -234,26 +239,59 @@
       </svg></button>`;
   }).join('') + '<span class="pivot" aria-hidden="true"></span>';
   const tips = [...fan.querySelectorAll('.tip')];
+  const HINT = hint.textContent;
+  let cur = -1;
+  // commit: only a click, tap or key changes the chosen shade
   function pick(i, focus) {
-    tips.forEach((t, j) => { const on = j === i; t.setAttribute('aria-checked', on); t.setAttribute('aria-pressed', on); t.tabIndex = on ? 0 : -1; });
+    cur = i;
+    tips.forEach((t, j) => { const on = j === i; t.setAttribute('aria-checked', on); t.tabIndex = on ? 0 : -1; });
     if (focus) tips[i].focus();
     const [id, col] = SH[i], p = byId.get(id);
     cap.innerHTML = `<span class="chip" style="background:${col}"></span>
-      <div><b>${esc(p.n)}</b><span class="meta">${esc(specOf(p))}, ${money(p.p)}</span></div>
+      <div><b>${esc(p.n)}</b><span class="meta">${esc([specOf(p), money(p.p)].filter(Boolean).join(', '))}</span></div>
       <button class="add-s" data-add="${p.id}" ${p.k ? '' : 'disabled'}>${p.k ? 'Add to bag' : 'Sold out'}</button>`;
+    live.textContent = `${p.n}, ${money(p.p)}`;
   }
-  tips.forEach((t, i) => {
-    t.addEventListener('click', () => pick(i));
-    t.addEventListener('mouseenter', () => pick(i));
-    t.addEventListener('keydown', e => {
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (d) { e.preventDefault(); pick((i + d + tips.length) % tips.length, true); }
-    });
-  });
+  // preview: hovering only lifts the tip and names it above the fan
+  function preview(i) {
+    tips.forEach((t, j) => t.classList.toggle('pv', j === i && j !== cur));
+    hint.textContent = i < 0 ? HINT : byId.get(SH[i][0]).n;
+  }
+  // nearest tip by angle from the pivot, so thin tips are easy to hit on touch
+  function tipAt(e) {
+    const r = fan.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = (r.bottom) - e.clientY;
+    if (dy < -10 || Math.hypot(dx, dy) < r.height * 0.12) return -1;
+    const a = Math.atan2(dx, dy) * 180 / Math.PI;
+    let best = -1, bd = 1e9;
+    ang.forEach((x, i) => { const d = Math.abs(x - a); if (d < bd) { bd = d; best = i; } });
+    return bd <= step ? best : -1;
+  }
+  fan.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') preview(tipAt(e)); });
+  fan.addEventListener('pointerleave', () => preview(-1));
+  fan.addEventListener('click', e => { const i = tipAt(e); if (i > -1) { pick(i); preview(-1); } });
+  tips.forEach((t, i) => t.addEventListener('keydown', e => {
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (d) { e.preventDefault(); pick((i + d + tips.length) % tips.length, true); }
+  }));
   pick(SH.findIndex(([id]) => id === 2535));
+  live.textContent = '';
   // the one orchestrated moment: the fan opens once
   requestAnimationFrame(() => requestAnimationFrame(() => fan.classList.remove('closed')));
   setTimeout(() => tips.forEach(t => (t.style.transitionDelay = '0ms')), 900);
+
+  /* ---- steps: every step at the table, with real counts ---- */
+  const cnt = k => CATS.find(c => c.k === k);
+  const STEPS = [
+    ['Prep and finish', 'Primer, dehydrator, base and top coats, liners.', ['gel']],
+    ['Build and sculpt', 'Builder gel and PolyGel to extend, acrylic powder with MMA-free liquid.', ['builder', 'acrylic']],
+    ['Color', 'Self-leveling rubber base shades, glitter and flakes.', ['rubber', 'glitter']],
+    ['Art', '100% Kolinsky brushes, 5D stickers, crystals and charms.', ['brushes', 'sticker', 'deco']],
+    ['Tools', 'Files, bits, molds, scissors and pedicure kits.', ['tools']]
+  ];
+  document.getElementById('steps').innerHTML = STEPS.map(([t, d, ks]) => `
+    <li><h3 class="display">${t}</h3><p>${d}</p>
+      <div class="st-links">${ks.map(k => `<a href="shop.html#${k}">${esc(cnt(k).short)} <span>${cnt(k).count}</span></a>`).join('')}</div></li>`).join('');
 
   /* ---- categories ---- */
   document.getElementById('cats').innerHTML = CATS.map(c => `
@@ -270,8 +308,6 @@
   C.filter(p => p.c === 'builder' && /^Builder Gel #/i.test(p.n) && p.k).slice(0, 16).forEach(p => rb.appendChild(card(p)));
   const nb = C.filter(p => p.c === 'builder').length;
   document.getElementById('b-count').textContent = nb;
-  document.getElementById('f-builder').textContent = nb;
-  document.getElementById('f-total').textContent = C.length;
   document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => {
     const r = document.getElementById('rail-' + b.dataset.rail);
     r.scrollBy({ left: r.clientWidth * 0.75 * +b.dataset.dir, behavior: 'smooth' });

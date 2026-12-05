@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <p class="note">New: Aurora and Pastel builder gel collections. <a href="shop.html#builder">Shop builder gel</a></p>
 
@@ -30,27 +31,30 @@
     </nav>
     <div class="tools">
       <a class="hide-sm" href="#search">Search</a>
+      <a class="search-btn" href="shop.html#search" aria-label="Search products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></a>
       <a class="hide-sm" href="https://ivanatheart.com/my-account-2/">Account</a>
       <button class="bag-btn" data-open-cart>Bag <span class="count" aria-label="items in bag">0</span></button>
     </div>
   </div>
 </header>
 
-<div class="drawer-nav" id="menu" aria-hidden="true">
+<div class="drawer-nav" id="menu" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="top"><span class="brand"><span class="w">Ivana</span><span class="s">the art</span></span><button data-menu>Close</button></div>
+  <form class="search d-search" action="shop.html" method="get" role="search">
+    <label for="mq" class="sr">Search products</label>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="mq" name="q" type="search" placeholder="Name or shade #" autocomplete="off">
+  </form>
   <a class="big" href="shop.html">Shop all <span>537 products</span></a>
-  <a class="big" href="shop.html#builder">Builder gel</a>
-  <a class="big" href="shop.html#acrylic">Acrylic</a>
-  <a class="big" href="shop.html#rubber">Rubber base</a>
-  <a class="big" href="shop.html#brushes">Brushes</a>
-  <a class="big" href="https://ivanatheart.com/my-account-2/">Account</a>
+  <nav class="d-cats" data-drawer-cats aria-label="Categories"></nav>
+  <a class="d-acc" href="https://ivanatheart.com/my-account-2/">Account</a>
 </div>
 
-<main>
+<main id="main">
   <section class="shop-hero">
     <div class="wrap row">
-      <h1 class="display">Shop the catalog</h1>
-      <p class="tot"><span id="h-label">All products</span>: <b id="h-count">537</b> items</p>
+      <h1 class="display" id="h-label">All products</h1>
+      <p class="tot"><b id="h-count">537</b> items</p>
     </div>
   </section>
   <div class="filters">
@@ -62,15 +66,16 @@
           <input id="q" type="search" placeholder="Name or shade #" autocomplete="off"></label>
         <label><span class="sr">Sort products</span>
         <select class="sort" id="sort">
-          <option value="new">Newest first</option>
-          <option value="low">Price, low to high</option>
-          <option value="high">Price, high to low</option>
-          <option value="az">Name, A to Z</option>
+          <option value="new">Newest</option>
+          <option value="low">Lowest price</option>
+          <option value="high">Highest price</option>
+          <option value="az">A to Z</option>
         </select></label>
       </div>
     </div>
   </div>
   <div class="wrap">
+    <h2 class="sr" id="grid-title">Products</h2>
     <div class="grid-p" id="grid" aria-live="polite"></div>
     <div class="more" id="more"></div>
   </div>
@@ -81,7 +86,7 @@
     <div class="grid">
       <p class="big display">Every set starts here.</p>
       <div>
-        <h4>Shop</h4>
+        <h2 class="fh">Shop</h2>
         <ul>
           <li><a href="shop.html#builder">Builder gel</a></li>
           <li><a href="shop.html#acrylic">Acrylic</a></li>
@@ -92,7 +97,7 @@
         </ul>
       </div>
       <div>
-        <h4>Help</h4>
+        <h2 class="fh">Help</h2>
         <ul>
           <li><a href="https://ivanatheart.com/payment-methods/">Payment methods</a></li>
           <li><a href="https://ivanatheart.com/refunds-returns-policy/">Refunds and returns</a></li>
@@ -101,7 +106,7 @@
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h2 class="fh">Company</h2>
         <ul>
           <li><a href="https://ivanatheart.com/about-us/">About</a></li>
           <li><a href="https://ivanatheart.com/affiliate-area/">Affiliate area</a></li>
@@ -120,14 +125,24 @@
 (function () {
   const { C, CATS, card, esc } = ITA;
   const fromHash = () => { const h = location.hash.slice(1); return CATS.some(c => c.k === h) ? h : 'all'; };
-  let cat = fromHash(), q = '', sort = 'new', shown = 0;
+  let cat = fromHash(), q = (new URLSearchParams(location.search).get('q') || '').trim(), sort = 'new', shown = 0;
   const PAGE = 24;
   const grid = document.getElementById('grid'), more = document.getElementById('more');
   const chips = document.getElementById('chips'), qi = document.getElementById('q'), so = document.getElementById('sort');
+  qi.value = q;
 
   const all = [{ k: 'all', short: 'All', count: C.length }, ...CATS];
   chips.innerHTML = all.map(c => `<button class="chip" data-c="${c.k}" aria-pressed="${c.k === cat}">${esc(c.short)} <span class="n">${c.count}</span></button>`).join('');
-  const syncChips = () => chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
+  const syncChips = () => {
+    chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', x.dataset.c === cat));
+    const on = chips.querySelector('[aria-pressed="true"]');
+    if (on) chips.scrollLeft = on.offsetLeft - chips.offsetLeft - 16;
+    // the header nav follows the active category
+    document.querySelectorAll('.nav a').forEach(a => {
+      const h = a.getAttribute('href').split('#')[1] || 'all';
+      h === cat ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    });
+  };
   chips.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; syncChips(); run(); });
   let tmr; qi.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(() => { q = qi.value.trim(); run(); }, 160); });
   so.addEventListener('change', () => { sort = so.value; run(); });
@@ -140,11 +155,11 @@
     else if (sort === 'high') list.sort((a, b) => b.p - a.p);
     else if (sort === 'az') list.sort((a, b) => a.n.localeCompare(b.n, 'en', { numeric: true }));
     else list.sort((a, b) => (b.k - a.k) || (b.id - a.id));
-    if (sort === 'new' && !q) { const i = list.findIndex(p => /Collection/.test(p.n) && p.k); if (i > 0) list.unshift(list.splice(i, 1)[0]); }
+    if (sort === 'new' && !q) { const i = list.findIndex(p => p.b && p.k); if (i > 0) list.unshift(list.splice(i, 1)[0]); }
   }
   function page() {
     const frag = document.createDocumentFragment();
-    list.slice(shown, shown + PAGE).forEach((p, i) => frag.appendChild(card(p, { feat: shown + i === 0 && !q && sort === 'new' })));
+    list.slice(shown, shown + PAGE).forEach((p, i) => frag.appendChild(card(p, { feat: shown + i === 0 && !q && sort === 'new' && !!p.b })));
     grid.appendChild(frag);
     shown = Math.min(shown + PAGE, list.length);
     more.innerHTML = `<span class="meta">Showing ${shown} of ${list.length}</span><div class="prog" aria-hidden="true"><i style="transform:scaleX(${shown / list.length})"></i></div>` +
@@ -155,17 +170,22 @@
     filter(); shown = 0; grid.innerHTML = '';
     const c = CATS.find(x => x.k === cat);
     document.getElementById('h-label').textContent = c ? c.t : 'All products';
+    document.title = (c ? c.t : 'Shop') + ' — Ivana The Art';
     document.getElementById('h-count').textContent = list.length;
     if (!list.length) {
-      grid.innerHTML = `<div class="noresults"><b>No products match “${esc(q)}”</b><p>Try a shade number like 05 or a name like Ferrari.</p><button class="btn quiet" id="clr">Clear search</button></div>`;
+      const elsewhere = c ? C.filter(p => q.toLowerCase().split(/\s+/).every(t => (p.n + ' ' + p.s + ' ' + p.c).toLowerCase().includes(t))).length : 0;
+      grid.innerHTML = `<div class="noresults"><b>${c ? `Nothing in ${esc(c.short)} matches “${esc(q)}”` : `No products match “${esc(q)}”`}</b>
+        <p>${elsewhere ? `${elsewhere} ${elsewhere === 1 ? 'product matches' : 'products match'} in all categories.` : 'Try a shade number like 05 or a name like Ferrari.'}</p>
+        <div class="nr-actions">${c && elsewhere ? '<button class="btn" id="all">Search all products</button>' : ''}<button class="btn quiet" id="clr">Clear search</button></div></div>`;
       document.getElementById('clr').addEventListener('click', () => { qi.value = ''; q = ''; run(); qi.focus(); });
+      document.getElementById('all')?.addEventListener('click', () => { cat = 'all'; syncChips(); run(); });
       more.innerHTML = '';
     } else page();
-    try { history.replaceState(null, '', cat === 'all' ? location.pathname : '#' + cat); } catch (e) {}
+    try { history.replaceState(null, '', location.pathname + (q ? '?q=' + encodeURIComponent(q) : '') + (cat === 'all' ? '' : '#' + cat)); } catch (e) {}
   }
-  new IntersectionObserver(es => { if (es[0].isIntersecting && shown && shown < list.length && shown < 96) page(); }, { rootMargin: '400px' }).observe(more);
   addEventListener('hashchange', () => { if (location.hash === '#search') { qi.focus(); return; } const c = fromHash(); if (c !== cat) { cat = c; syncChips(); run(); } });
   if (location.hash === '#search') setTimeout(() => qi.focus(), 50);
+  syncChips();
   run();
   document.getElementById('yr').textContent = new Date().getFullYear();
 })();
