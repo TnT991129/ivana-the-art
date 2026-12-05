@@ -356,7 +356,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .nr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
 /* quick view */
-.qv{position:fixed;z-index:80;left:50%;top:50%;width:min(880px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--white);border-radius:var(--r);border:1px solid var(--line);box-shadow:0 12px 40px rgba(42,13,26,.07);transform:translate(-50%,-48%);opacity:0;visibility:hidden;transition:opacity var(--t2) ease-in,transform var(--t2) ease-in,visibility 0s var(--t2)}
+.qv{position:fixed;z-index:80;left:50%;top:50%;width:min(880px,calc(100% - 32px));max-height:calc(100svh - 32px);overflow:auto;background:var(--white);border-radius:var(--r);border:1px solid var(--line);box-shadow:0 12px 40px rgba(12,17,56,.07);transform:translate(-50%,-48%);opacity:0;visibility:hidden;transition:opacity var(--t2) ease-in,transform var(--t2) ease-in,visibility 0s var(--t2)}
 .qv.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity var(--t2) ease-out,transform var(--t2) var(--ease-out)}
 .qv .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 12px 8px 24px;border-bottom:1px solid var(--line);font-size:.875rem}
 .qv .hd button{min-height:44px;padding:0 12px;font-weight:500;font-size:1rem}
