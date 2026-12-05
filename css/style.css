@@ -33,6 +33,7 @@ html{-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{background:var(--rose);color:var(--plum);font-family:var(--font);font-size:1rem;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
+p,li{text-wrap:pretty}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 input,select{font:inherit;color:inherit}
@@ -110,13 +111,13 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .fan .tip svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px rgba(42,13,26,.07))}
 .fan .tip.pv{--lift:-10px}
 .fan .tip[aria-checked="true"]{--lift:-24px}
-.fan .tip::before{content:"";position:absolute;left:50%;top:-16px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--lacquer);opacity:0;transition:opacity var(--t2) ease-out}
-.fan .tip[aria-checked="true"]::before{opacity:1}
+.fan .tip svg path:first-of-type{transition:stroke var(--t2) ease-out}
+.fan .tip[aria-checked="true"] svg path:first-of-type{stroke:var(--plum);stroke-width:2}
 .fan .tip:focus-visible{outline-offset:6px}
 .fan .pivot{position:absolute;left:50%;bottom:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--plum);box-shadow:inset 0 0 0 7px var(--rose-2)}
 .js .fan.closed .tip{transform:rotate(0deg)}
 .fan-cap{display:grid;grid-template-columns:auto 1fr auto;gap:6px 18px;align-items:center;margin-top:34px;padding:14px 16px;background:var(--white);border:1px solid var(--line);border-radius:var(--r);max-width:520px;margin-left:auto;margin-right:auto;width:100%}
-.fan-cap .chip{flex:none;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
+.fan-cap .chip{flex:none;display:block;align-self:center;width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line)}
 .fan-cap b{font-weight:600;font-size:1rem;display:block;line-height:1.3}
 .fan-cap .add-s{min-height:44px;padding:0 16px;border-radius:var(--r);background:var(--plum);color:var(--rose);font-weight:500;font-size:.875rem;transition:background var(--t1) ease-out}
 @media (hover:hover){.fan-cap .add-s:hover{background:var(--lacquer);color:var(--white)}}
@@ -247,7 +248,8 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .ftr ul a{color:var(--on-plum);display:inline-flex;align-items:center;min-height:32px}
 .ftr ul a:hover{text-decoration:underline;text-underline-offset:3px}
 .ftr .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(48px,6vw,88px);padding-top:20px;border-top:1px solid var(--line-plum);font-size:.875rem;color:var(--on-plum-3)}
-@media (max-width:900px){.ftr .grid{grid-template-columns:1fr 1fr}.ftr .big{grid-column:1 / -1;margin-bottom:20px}}
+@media (max-width:900px){.ftr .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ftr .big{grid-column:1 / -1;margin-bottom:20px}}
+@media (max-width:560px){.ftr .grid{grid-template-columns:1fr 1fr}}
 
 /* bag */
 .scrim{position:fixed;inset:0;background:var(--scrim);z-index:70;opacity:0;visibility:hidden;transition:opacity var(--t3) ease-in,visibility 0s var(--t3)}
@@ -322,6 +324,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 @media (max-width:700px){.grid-p{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:20px}.card .body{padding:10px}.card .row{flex-direction:column;align-items:stretch;gap:8px}.card .add{width:100%}}
 .grid-p .card.feat{grid-column:span 2;grid-row:span 2}
 .grid-p .card.feat .ph{aspect-ratio:auto;flex:1;min-height:280px}
+.grid-p .card.feat .body{flex:none}
 .grid-p .card.feat .ph img{position:absolute;inset:0}
 .more{display:flex;flex-direction:column;align-items:center;gap:14px;padding:32px 0 96px;color:var(--plum-2);font-size:.875rem}
 .more .meta{color:var(--plum-2);font-size:.875rem}
@@ -351,4 +354,3 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .qv-buy{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 4px}
 .qv-buy .qty{margin-top:0}
 @media (max-width:700px){.qv{top:auto;bottom:0;left:0;width:100%;max-height:92svh;border-radius:var(--r) var(--r) 0 0;transform:translateY(16px)}.qv.on{transform:none}.qv-body{grid-template-columns:1fr;gap:16px;padding:16px}.qv-ph{max-width:220px}.qv-buy .btn{flex:1}}
-@media (max-width:700px){.fan .tip::before{display:none}}
